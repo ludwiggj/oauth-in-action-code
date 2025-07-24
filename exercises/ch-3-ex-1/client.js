@@ -16,8 +16,8 @@ app.set('views', 'files/client');
 
 // authorization server information
 var authServer = {
-	authorizationEndpoint: 'http://localhost:9001/authorize',
-	tokenEndpoint: 'http://localhost:9001/token'
+	authorizationEndpoint: 'http://localhost:9011/authorize',
+	tokenEndpoint: 'http://localhost:9011/token'
 };
 
 // client information
@@ -29,10 +29,10 @@ var authServer = {
 var client = {
 	"client_id": "oauth-client-1",
 	"client_secret": "oauth-client-secret-1",
-	"redirect_uris": ["http://localhost:9000/callback"]
+	"redirect_uris": ["http://localhost:9010/callback"]
 };
 
-var protectedResource = 'http://localhost:9002/resource';
+var protectedResource = 'http://localhost:9012/resource';
 
 var access_token = null;
 var scope = null;
@@ -128,7 +128,7 @@ var encodeClientCredentials = function(clientId, clientSecret) {
 
 app.use('/', express.static('files/client'));
 
-var server = app.listen(9000, 'localhost', function () {
+var server = app.listen(9010, 'localhost', function () {
   var host = server.address().address;
   var port = server.address().port;
   console.log('OAuth Client is listening at http://%s:%s', host, port);
